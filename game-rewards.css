@@ -1,0 +1,41 @@
+.paper-stack::before {
+  content: attr(data-game) "\A REWARD";
+  white-space: pre;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.game-genshin .paper-stack {
+  background: #ece2c9;
+  box-shadow: -7px 7px 0 #6f8499, 6px -6px 0 #cbb98f;
+}
+
+.game-arknights .paper-stack {
+  background: #d8dce0;
+  box-shadow: -7px 7px 0 #545b63, 6px -6px 0 #f2b900;
+}
+
+.game-onmyoji .paper-stack {
+  background: #e9d9cf;
+  box-shadow: -7px 7px 0 #855d71, 6px -6px 0 #d3a86e;
+}
+
+.game-azurlane .paper-stack {
+  background: #d8e6eb;
+  box-shadow: -7px 7px 0 #3c7995, 6px -6px 0 #9fc7d5;
+}
+
+.reward-type {
+  display: block;
+  margin-bottom: 5px;
+  color: rgba(255, 255, 255, .82);
+  font: 800 8px/1 ui-monospace, monospace;
+  letter-spacing: .08em;
+}
+
+.history-reward {
+  display: block;
+  margin-top: 7px;
+  color: #087eae;
+  font-weight: 900;
+}

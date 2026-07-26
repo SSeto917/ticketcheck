@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087bb5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="考古題玩家">
+  <title>考古題玩家｜撕票打卡</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">題</div>
+      <div class="brand-copy">
+        <p>PAST EXAM PLAYER</p>
+        <h1>考古題玩家</h1>
+      </div>
+      <div class="system-status"><span></span> DAILY CHECK-IN</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p id="heroEyebrow" class="eyebrow">PUBLIC EXAM CREATION</p>
+        <h2 id="heroTitle">創造備考世界，<br><em>每天完成一小步。</em></h2>
+      </div>
+      <p id="heroDescription">從天空建立秩序，到人類完成最終整合。選擇目前的創造階段，完成今天的學習後撕下票券。</p>
+    </section>
+
+    <section class="world-selector" aria-label="選擇創造世界">
+      <p class="eyebrow">SELECT CREATION WORLD</p>
+      <div id="worldTabs" class="world-tabs" role="tablist"></div>
+    </section>
+
+    <section class="project-tabs" aria-label="選擇打卡項目">
+      <div class="project-tools">
+        <p>選擇項目開始打卡，或自訂六個項目的名稱。</p>
+        <button id="editProjectsButton" class="edit-projects-button" type="button">✎ 編輯項目名稱</button>
+      </div>
+      <div id="projectTabs" class="tabs-list" role="tablist"></div>
+    </section>
+
+    <section class="dashboard" aria-label="目前進度">
+      <div><small>CURRENT CREATION</small><strong id="currentProject">🌌 天空</strong><span id="currentTarget">40 天・建立整體秩序</span></div>
+      <div><small>PROGRESS</small><strong id="progressCount">0 / 40</strong><span>已完成天數</span></div>
+      <div><small>STREAK</small><strong id="streakCount">00</strong><span>連續打卡</span></div>
+      <div class="clock"><small>TODAY</small><time id="todayDate"></time><span id="todayWeekday"></span></div>
+    </section>
+
+    <section class="attendance" aria-labelledby="attendanceTitle">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">TEAR-OFF TICKET WALL</p>
+          <h2 id="attendanceTitle">🌌 天空撕票牆</h2>
+        </div>
+        <p id="progressPercent">0% COMPLETE</p>
+      </div>
+      <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+      <div id="ticketGrid" class="ticket-grid"></div>
+      <p id="dailyMessage" class="daily-message" role="status"></p>
+    </section>
+
+    <section class="overview" aria-labelledby="overviewTitle">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">CREATION ROADMAP</p>
+          <h2 id="overviewTitle">公職備考創世六階段</h2>
+        </div>
+      </div>
+      <div id="overviewGrid" class="overview-grid"></div>
+    </section>
+
+    <footer>
+      <span>進度只儲存在這台裝置的瀏覽器中。</span>
+      <button id="clearButton" class="text-button danger" type="button">清除目前項目進度</button>
+    </footer>
+  </main>
+  <div id="projectEditor" class="modal" hidden>
+    <div class="modal-backdrop" data-close-editor></div>
+    <section class="editor-panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="editor-head">
+        <div>
+          <p class="eyebrow">CUSTOM PROJECT NAMES</p>
+          <h2 id="editorTitle">編輯六個項目名稱</h2>
+        </div>
+        <button class="editor-close" type="button" data-close-editor aria-label="關閉">×</button>
+      </div>
+      <form id="projectEditorForm">
+        <div id="projectNameFields" class="name-fields"></div>
+        <div class="editor-actions">
+          <button class="editor-cancel" type="button" data-close-editor>取消</button>
+          <button class="editor-save" type="submit">儲存名稱</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
