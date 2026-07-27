@@ -28,13 +28,16 @@
     <section class="hero">
       <div>
         <p id="heroEyebrow" class="eyebrow">PUBLIC EXAM CREATION</p>
-        <h2 id="heroTitle">創造備考世界，<br><em>每天完成一小步。</em></h2>
+        <h2 id="heroTitle">創造世界，<br><em>每天完成一小步。</em></h2>
       </div>
       <p id="heroDescription">從天空建立秩序，到人類完成最終整合。選擇目前的創造階段，完成今天的學習後撕下票券。</p>
     </section>
 
     <section class="world-selector" aria-label="選擇創造世界">
-      <p class="eyebrow">SELECT CREATION WORLD</p>
+      <div class="world-selector-head">
+        <p class="eyebrow">SELECT CREATION WORLD</p>
+        <button id="editWorldsButton" class="edit-worlds-button" type="button">✎ 編輯世界名稱</button>
+      </div>
       <div id="worldTabs" class="world-tabs" role="tablist"></div>
     </section>
 
@@ -95,6 +98,25 @@
         <div id="projectNameFields" class="name-fields"></div>
         <div class="editor-actions">
           <button class="editor-cancel" type="button" data-close-editor>取消</button>
+          <button class="editor-save" type="submit">儲存名稱</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <div id="worldEditor" class="modal" hidden>
+    <div class="modal-backdrop" data-close-world-editor></div>
+    <section class="editor-panel world-editor-panel" role="dialog" aria-modal="true" aria-labelledby="worldEditorTitle">
+      <div class="editor-head">
+        <div>
+          <p class="eyebrow">CUSTOM WORLD NAMES</p>
+          <h2 id="worldEditorTitle">編輯創造世界名稱</h2>
+        </div>
+        <button class="editor-close" type="button" data-close-world-editor aria-label="關閉">×</button>
+      </div>
+      <form id="worldEditorForm">
+        <div id="worldNameFields" class="name-fields world-name-fields"></div>
+        <div class="editor-actions">
+          <button class="editor-cancel" type="button" data-close-world-editor>取消</button>
           <button class="editor-save" type="submit">儲存名稱</button>
         </div>
       </form>

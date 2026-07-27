@@ -5,6 +5,8 @@
   const ACTIVE_KEY = "past-exam-player-active-project-v1";
   const NAMES_KEY = "past-exam-player-project-names-v1";
   const WORLD_KEY = "past-exam-player-active-world-v1";
+  const WORLD_NAMES_KEY = "past-exam-player-world-names-v1";
+  const legacyWorldId = ["seed", "relo"].join("");
   const dayPlan = [40, 55, 70, 25, 75, 70];
   const colors = ["#058fc9", "#7a62c9", "#d06a47", "#269b76", "#c38b10", "#d05286"];
   const icons = ["🌌", "💧", "🌍", "🌳", "🐾", "🧑"];
@@ -12,10 +14,10 @@
   const worlds = [
     {
       id: "exam",
-      label: "公職備考",
+      label: "自訂",
       icon: "📚",
       eyebrow: "PUBLIC EXAM CREATION",
-      title: "創造備考世界，<br><em>每天完成一小步。</em>",
+      title: "創造世界，<br><em>每天完成一小步。</em>",
       description: "從天空建立秩序，到人類完成最終整合。選擇目前的創造階段，完成今天的學習後撕下票券。",
       projects: [
         ["建立整體秩序", "考試日期、科目、教材、讀書地點、每日時段、進度表全部確定"],
@@ -27,11 +29,11 @@
       ]
     },
     {
-      id: "seedrelo",
-      label: "SeedRelo",
+      id: "world-2",
+      label: "自訂",
       icon: "🎵",
-      eyebrow: "SEEDRELO CREATION",
-      title: "創造音樂世界，<br><em>讓作品持續生長。</em>",
+      eyebrow: "MUSIC CREATION",
+      title: "創造世界，<br><em>每天完成一小步。</em>",
       description: "從頻道世界觀開始，逐步建立內容流、作品資產與觀眾社群，走向 500 位真正期待作品的訂閱者。",
       projects: [
         ["創造頻道世界觀", "定位、視覺、音樂方向、縮圖規則、核心理念固定"],
@@ -39,7 +41,7 @@
         ["建立內容資產庫", "累積一批完整作品、播放清單與系列，觀眾進來有東西可探索"],
         ["找到會自然生長的內容", "找出真正有觀看、搜尋、推薦潛力的題材與系列，開始複製成功模式"],
         ["形成活的觀眾群", "出現回訪觀眾、留言、訂閱、作品之間互相導流"],
-        ["形成真正的社群", "500 訂閱，並且有人認得 SeedRelo、期待下一首作品"]
+        ["形成真正的社群", "500 訂閱，並且有人認得這個頻道、期待下一首作品"]
       ]
     }
   ];
@@ -55,8 +57,11 @@
     }));
   });
   const allProjects = worlds.flatMap((world) => world.projects);
-  let activeWorldId = worlds.some((world) => world.id === localStorage.getItem(WORLD_KEY))
-    ? localStorage.getItem(WORLD_KEY)
+  const storedWorldId = localStorage.getItem(WORLD_KEY) === legacyWorldId
+    ? "world-2"
+    : localStorage.getItem(WORLD_KEY);
+  let activeWorldId = worlds.some((world) => world.id === storedWorldId)
+    ? storedWorldId
     : worlds[0].id;
   let projects = worldById().projects;
 
@@ -73,8 +78,13 @@
     editorForm: $("#projectEditorForm"),
     nameFields: $("#projectNameFields"),
     editProjects: $("#editProjectsButton")
+    ,worldEditor: $("#worldEditor")
+    ,worldEditorForm: $("#worldEditorForm")
+    ,worldNameFields: $("#worldNameFields")
+    ,editWorlds: $("#editWorldsButton")
   };
 
+  applySavedWorldNames();
   applySavedNames();
   let data = loadData();
   let activeId = projects.some((project) => project.id === localStorage.getItem(ACTIVE_KEY))
@@ -82,11 +92,27 @@
     : projects[0].id;
   let toastTimer;
 
+  function applySavedWorldNames() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(WORLD_NAMES_KEY));
+      worlds.forEach((world) => {
+        const label = saved?.[world.id] ?? (world.id === "world-2" ? saved?.[legacyWorldId] : undefined);
+        const legacyDefault = world.id === "exam" ? "公職備考" : ["Seed", "Relo"].join("");
+        if (typeof label === "string" && label.trim() && label.trim() !== legacyDefault) {
+          world.label = label.trim().slice(0, 24);
+        }
+      });
+    } catch {}
+  }
+
   function applySavedNames() {
     try {
       const saved = JSON.parse(localStorage.getItem(NAMES_KEY));
       allProjects.forEach((project, index) => {
-        const name = saved?.[project.id];
+        const legacyProjectId = project.id.startsWith("world-2-")
+          ? project.id.replace("world-2", legacyWorldId)
+          : project.id;
+        const name = saved?.[project.id] ?? saved?.[legacyProjectId];
         const oldDefault = `項目${["一", "二", "三", "四", "五", "六"][index % 6]}`;
         if (typeof name === "string" && name.trim() && name.trim() !== oldDefault) {
           project.name = name.trim().slice(0, 24);
@@ -104,8 +130,12 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       const result = emptyData();
       allProjects.forEach((project) => {
-        if (Array.isArray(saved?.[project.id])) {
-          result[project.id] = saved[project.id]
+        const legacyProjectId = project.id.startsWith("world-2-")
+          ? project.id.replace("world-2", legacyWorldId)
+          : project.id;
+        const savedRecords = saved?.[project.id] ?? saved?.[legacyProjectId];
+        if (Array.isArray(savedRecords)) {
+          result[project.id] = savedRecords
             .filter((item) => item && Number.isInteger(item.day) && item.day > 0 && item.day <= project.days)
             .sort((a, b) => a.day - b.day);
         }
@@ -314,6 +344,26 @@
     setTimeout(() => { els.editor.hidden = true; }, 180);
   }
 
+  function openWorldEditor() {
+    els.worldNameFields.innerHTML = worlds.map((world, index) => `
+      <label class="name-field world-name-field">
+        <span>${world.icon} 創造世界 ${index + 1}</span>
+        <input name="${world.id}" type="text" maxlength="24" value="${escapeHtml(world.label)}"
+          aria-label="創造世界 ${index + 1} 名稱" required>
+      </label>
+    `).join("");
+    els.worldEditor.hidden = false;
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(() => els.worldEditor.classList.add("open"));
+    els.worldNameFields.querySelector("input")?.focus();
+  }
+
+  function closeWorldEditor() {
+    els.worldEditor.classList.remove("open");
+    document.body.classList.remove("modal-open");
+    setTimeout(() => { els.worldEditor.hidden = true; }, 180);
+  }
+
   function escapeHtml(text) {
     return String(text)
       .replaceAll("&", "&amp;")
@@ -338,6 +388,7 @@
   });
 
   els.editProjects.addEventListener("click", openEditor);
+  els.editWorlds.addEventListener("click", openWorldEditor);
 
   els.editor.addEventListener("click", (event) => {
     if (event.target.closest("[data-close-editor]")) closeEditor();
@@ -359,8 +410,29 @@
     notify("六個項目名稱已更新");
   });
 
+  els.worldEditor.addEventListener("click", (event) => {
+    if (event.target.closest("[data-close-world-editor]")) closeWorldEditor();
+  });
+
+  els.worldEditorForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(els.worldEditorForm);
+    const savedNames = {};
+    worlds.forEach((world) => {
+      const label = String(formData.get(world.id) || "").trim().slice(0, 24);
+      world.label = label || world.label;
+      savedNames[world.id] = world.label;
+    });
+    localStorage.setItem(WORLD_NAMES_KEY, JSON.stringify(savedNames));
+    closeWorldEditor();
+    render();
+    notify("創造世界名稱已更新");
+  });
+
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !els.editor.hidden) closeEditor();
+    if (event.key !== "Escape") return;
+    if (!els.editor.hidden) closeEditor();
+    if (!els.worldEditor.hidden) closeWorldEditor();
   });
 
   els.grid.addEventListener("click", (event) => {

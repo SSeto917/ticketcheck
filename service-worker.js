@@ -1,4 +1,4 @@
-const CACHE="past-exam-ticket-v7-two-worlds";
+const CACHE="past-exam-ticket-v10-neutral-world-name";
 const ASSETS=["./","./index.html","./styles.css","./game-rewards.css","./app.js","./manifest.webmanifest","./icons/icon.svg","./icons/icon-192.png","./icons/icon-512.png","./fonts/Cubic_11.woff2","./fonts/OFL-Cubic-11.txt"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));self.skipWaiting();});
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
